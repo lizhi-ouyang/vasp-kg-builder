@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vasp-kg-builder"
+version = "1.0.0"
+description = "Automated VASP input file generation using Knowledge Graphs"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Matrix Agent", email = "info@matrixagent.dev"}
+]
+keywords = ["vasp", "dft", "materials-science", "knowledge-graph", "neo4j", "computational-physics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+dependencies = [
+    "numpy>=1.21.0",
+    "neo4j>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "build>=1.0.0",
+    "twine>=4.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/matrixagent/vasp-kg-builder"
+Documentation = "https://vasp-kg-builder.readthedocs.io"
+Repository = "https://github.com/matrixagent/vasp-kg-builder"
+Issues = "https://github.com/matrixagent/vasp-kg-builder/issues"
+
+[project.scripts]
+vasp-kg-generator = "vasp_kg_builder.generator:generate_vasp_inputs"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vasp_kg_builder*"]
+exclude = ["example_outputs*", "extract*", ".minimax*"]
+
+[tool.setuptools.package-data]
+vasp_kg_builder = ["py.typed"]
